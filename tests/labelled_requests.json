@@ -1,0 +1,149 @@
+[
+  {
+    "id": "clear_and_exclusion_restaurant",
+    "type": "clear+negation+vague",
+    "text": "Build a modern restaurant website with online booking. Budget is Rs 15,000. Deliver it ASAP. Online payments are not required.",
+    "expected_status": 200,
+    "must_confirm_in_checklist": ["online booking"],
+    "must_not_be_in_checklist": ["online payments"],
+    "must_be_in_exclusions": ["online payments"],
+    "must_have_unclear": ["modern", "ASAP"]
+  },
+  {
+    "id": "ambiguous_gym_app",
+    "type": "ambiguous+missing",
+    "text": "Make an app for my gym like Uber. It should be simple and fast. Launch soon.",
+    "expected_status": 200,
+    "must_have_unclear": ["like Uber", "simple", "fast", "soon"],
+    "must_have_missing_categories": ["Timeline, Budget & Constraints", "Deliverables & Acceptance"]
+  },
+  {
+    "id": "bakery_negation_and_flexible_budget",
+    "type": "negation+unclear",
+    "text": "Need a logo and 5 Instagram posts for my bakery by Friday. Budget is flexible. Do not use red.",
+    "expected_status": 200,
+    "must_confirm_in_checklist": ["logo", "5 Instagram posts"],
+    "must_be_in_exclusions": ["Do not use red"],
+    "must_have_unclear": ["by Friday", "Budget is flexible"]
+  },
+  {
+    "id": "conflict_payments",
+    "type": "conflict",
+    "text": "Build an online store with shopping cart. Include payments. Remove payments.",
+    "expected_status": 200,
+    "must_have_unclear": ["payments"]
+  },
+  {
+    "id": "no_unstated_assumptions_online_store",
+    "type": "missing_assumptions_check",
+    "text": "Build an online store.",
+    "expected_status": 200,
+    "must_not_be_in_checklist": ["login", "payments"]
+  },
+  {
+    "id": "target_users_and_tech_detected",
+    "type": "business_categories",
+    "text": "Build a React booking platform for students with Stripe payment gateway integration. Budget is \u20b980,000. Deliver in 6 weeks.",
+    "expected_status": 200,
+    "must_have_confirmed_categories": ["Target Users", "Technical & Integrations"],
+    "must_confirm_in_checklist": ["React booking platform"]
+  },
+  {
+    "id": "data_privacy_detected",
+    "type": "business_categories",
+    "text": "Build a patient portal. Store personal data securely and comply with GDPR.",
+    "expected_status": 200,
+    "must_have_confirmed_categories": ["Data, Security & Privacy"]
+  },
+  {
+    "id": "long_generalized_contradiction",
+    "type": "long_conflict",
+    "text": "We need a customer portal for patients. The portal must support user profiles. Patients should not have profiles.",
+    "expected_status": 200,
+    "must_have_unclear": ["profiles"]
+  },
+  {
+    "id": "hinglish_negation_and_rupee",
+    "type": "hinglish",
+    "text": "Restaurant ke liye website chahiye. Online payments nahi chahiye. Budget \u20b925,000.",
+    "expected_status": 200,
+    "must_be_in_exclusions": ["payments"],
+    "must_confirm_in_checklist": ["website"]
+  },
+  {
+    "id": "invalid_empty",
+    "type": "invalid",
+    "text": "   ",
+    "expected_status": 422
+  },
+  {
+    "id": "round3_mobile_app_with_exclusions",
+    "type": "mobile+negation+unclear",
+    "text": "Launch by next month maybe. Need an iOS and Android app for personal trainers with workout logs and chat. Do not build a website or handle billing yet. Keep the UI clean and modern.",
+    "expected_status": 200,
+    "must_confirm_in_checklist": ["workout logs", "chat"],
+    "must_not_be_in_checklist": ["website"],
+    "must_be_in_exclusions": ["website", "billing"],
+    "must_have_unclear": ["next month", "clean", "modern"],
+    "must_have_confirmed_categories": ["Target Users"]
+  },
+  {
+    "id": "round3_website_exclusion_does_not_mix_scope",
+    "type": "negation+mobile",
+    "text": "Build an iOS app for personal trainers with workout logs. Do not build a website.",
+    "expected_status": 200,
+    "must_not_be_in_checklist": ["website"],
+    "must_be_in_exclusions": ["website"],
+    "must_have_confirmed_categories": ["Target Users"]
+  },
+  {
+    "id": "round3_billing_out_of_scope",
+    "type": "negation",
+    "text": "Build a restaurant website. Billing is out of scope.",
+    "expected_status": 200,
+    "must_be_in_exclusions": ["billing"],
+    "must_not_be_in_checklist": ["billing"]
+  },
+  {
+    "id": "round3_basic_website_indian_date",
+    "type": "website+pages+indian_date",
+    "text": "Build a website for my dental clinic with Home, Services, About, and Contact pages. Budget is Rs 18,000. Deliver by 15 March 2026.",
+    "expected_status": 200,
+    "must_confirm_in_checklist": ["website", "Home, Services, About, and Contact pages"],
+    "must_have_confirmed_categories": ["Objective & Business Goals", "Functional Requirements", "Target Users", "Timeline, Budget & Constraints"]
+  },
+  {
+    "id": "round3_ecommerce_catalog_razorpay",
+    "type": "ecommerce+integrations",
+    "text": "Build an e-commerce store for handmade jewelry with product catalog, shopping cart, checkout, and Razorpay payments. Budget is \u20b950,000. Deliver in 4 weeks.",
+    "expected_status": 200,
+    "must_confirm_in_checklist": ["e-commerce store", "product catalog", "shopping cart"],
+    "must_have_confirmed_categories": ["Technical & Integrations", "Timeline, Budget & Constraints"]
+  },
+  {
+    "id": "round3_exclusions_and_yoga_mat_guard",
+    "type": "negation+regression",
+    "text": "For now, build an Android app for selling yoga mat products. No website, no online payments, and progress tracking is not needed.",
+    "expected_status": 200,
+    "must_confirm_in_checklist": ["Android app"],
+    "must_not_be_in_checklist": ["website", "online payments", "progress tracking"],
+    "must_be_in_exclusions": ["website", "online payments", "progress tracking"]
+  },
+  {
+    "id": "round3_hinglish_cod_contrast",
+    "type": "hinglish+contrast",
+    "text": "Mujhe apni dukaan ke liye ek ecommerce website chahiye. Online payments nahi chahiye, sirf cash on delivery. Budget \u20b925,000 hai aur jaldi chahiye.",
+    "expected_status": 200,
+    "must_confirm_in_checklist": ["website", "cash on delivery"],
+    "must_not_be_in_checklist": ["payments"],
+    "must_be_in_exclusions": ["Online payments"],
+    "must_have_unclear": ["jaldi"]
+  },
+  {
+    "id": "round3_multi_tech_and_security",
+    "type": "tech+security",
+    "text": "Build a React and Node.js patient portal for clinics with Stripe, Zapier, and WhatsApp integration. Store personal data securely with encryption, 2FA, and GDPR compliance.",
+    "expected_status": 200,
+    "must_have_confirmed_categories": ["Objective & Business Goals", "Target Users", "Technical & Integrations", "Data, Security & Privacy"]
+  }
+]
